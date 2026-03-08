@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+
+<div class="form-card">
+
+<h2 class="form-title">Create New Post</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Post Title</label>
+{{ form.title }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Content</label>
+{{ form.content }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Category</label>
+{{ form.category }}
+</div>
+
+<div class="mt-4">
+
+<button type="submit" class="save-btn">
+Publish Post
+</button>
+
+<a href="{% url 'author_dashboard' %}" class="cancel-btn">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+<h2 class="dashboard-title">Author Dashboard</h2>
+
+<div class="action-bar">
+<a href="{% url 'create_post' %}" class="btn-primary">+ Create Post</a>
+</div>
+
+<div class="action-bar">
+<a href="{% url 'create_category' %}" class="btn-primary">+ Create Category</a>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+
+<div class="stat-card">
+<h3>{{ total_posts }}</h3>
+<p>Total Posts</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ total_views }}</h3>
+<p>Total Views</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ total_comments }}</h3>
+<p>Comments</p>
+</div>
+
+<div class="stat-card">
+<h3>{{ total_likes }}</h3>
+<p>Likes</p>
+</div>
+
+</div>
+
+<!-- RECENT POSTS -->
+<h3 class="section-title mt-5 mb-3">My Recent Posts</h3>
+
+<div class="post-grid">
+
+{% for post in posts %}
+
+<div class="post-card">
+
+<h4>{{ post.title }}</h4>
+
+<p>{{ post.content|truncatewords:20 }}</p>
+
+<div class="post-actions">
+
+<a href="{% url 'update_post' post.id %}" class="edit-btn">Edit</a>
+
+<a href="{% url 'delete_post' post.id %}" class="delete-btn">Delete</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>No posts yet.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}
